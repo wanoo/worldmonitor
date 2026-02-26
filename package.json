@@ -47,7 +47,12 @@
     "desktop:package:macos:tech:sign": "node scripts/desktop-package.mjs --os macos --variant tech --sign",
     "desktop:package:windows:full:sign": "node scripts/desktop-package.mjs --os windows --variant full --sign",
     "desktop:package:windows:tech:sign": "node scripts/desktop-package.mjs --os windows --variant tech --sign",
-    "desktop:package": "node scripts/desktop-package.mjs"
+    "desktop:package": "node scripts/desktop-package.mjs",
+    "build:clever-cloud": "npm run build && node scripts/build-clever-cloud.mjs",
+    "start:clever-cloud": "node clever-cloud-server.mjs"
+  },
+  "engines": {
+    "node": ">=20"
   },
   "devDependencies": {
     "@playwright/test": "^1.52.0",
@@ -82,6 +87,7 @@
     "fast-xml-parser": "^5.3.7",
     "i18next": "^25.8.10",
     "i18next-browser-languagedetector": "^8.2.1",
+    "ioredis": "^5.4.1",
     "maplibre-gl": "^5.16.0",
     "onnxruntime-web": "^1.23.2",
     "papaparse": "^5.5.3",
