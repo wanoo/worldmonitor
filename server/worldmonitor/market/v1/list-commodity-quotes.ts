@@ -23,7 +23,7 @@ export async function listCommodityQuotes(
   _ctx: ServerContext,
   req: ListCommodityQuotesRequest,
 ): Promise<ListCommodityQuotesResponse> {
-  const symbols = req.symbols;
+  const symbols = req.symbols || [];
   if (!symbols.length) return { quotes: [] };
 
   const redisKey = redisCacheKey(symbols);

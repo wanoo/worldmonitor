@@ -33,7 +33,7 @@ export async function listMarketQuotes(
   req: ListMarketQuotesRequest,
 ): Promise<ListMarketQuotesResponse> {
   const now = Date.now();
-  const key = cacheKey(req.symbols);
+  const key = cacheKey(req.symbols || []);
 
   // Layer 1: in-memory cache (same instance)
   const memCached = quotesCache.get(key);
@@ -41,12 +41,12 @@ export async function listMarketQuotes(
     return memCached.data;
   }
 
-  const redisKey = redisCacheKey(req.symbols);
+  const symbols = req.symbols || [];
+  const redisKey = redisCacheKey(symbols);
 
   try {
   const result = await cachedFetchJson<ListMarketQuotesResponse>(redisKey, REDIS_CACHE_TTL, async () => {
     const apiKey = process.env.FINNHUB_API_KEY;
-    const symbols = req.symbols;
     if (!symbols.length) return { quotes: [], finnhubSkipped: !apiKey, skipReason: !apiKey ? 'FINNHUB_API_KEY not configured' : '' };
 
     const finnhubSymbols = symbols.filter((s) => !YAHOO_ONLY_SYMBOLS.has(s));

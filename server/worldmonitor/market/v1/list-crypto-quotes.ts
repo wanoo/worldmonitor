@@ -19,7 +19,7 @@ export async function listCryptoQuotes(
   _ctx: ServerContext,
   req: ListCryptoQuotesRequest,
 ): Promise<ListCryptoQuotesResponse> {
-  const ids = req.ids.length > 0 ? req.ids : Object.keys(CRYPTO_META);
+  const ids = req.ids?.length ? req.ids : Object.keys(CRYPTO_META);
 
   const cacheKey = `${REDIS_CACHE_KEY}:${[...ids].sort().join(',')}`;
 
