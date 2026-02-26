@@ -540,15 +540,25 @@ async function handleRssProxy(requestUrl) {
   }
 }
 
-// ── Init ioredis for the Redis adapter ────────────────────────────────────
+// ── Init ioredis for the Redis layer ──────────────────────────────────────
+// Sets globalThis.__ioredisClient BEFORE importing the sebuf bundle, so all
+// handler code (redis.ts, _shared.ts) picks it up at runtime.
 
 async function initRedis() {
   if (!process.env.REDIS_URL) return;
   try {
     const Redis = (await import('ioredis')).default;
-    // Import the adapter's init function from the compiled bundle
-    const { initIoredis } = await import('./dist-server/sebuf-gateway.mjs');
-    initIoredis(Redis);
+    const client = new Redis(process.env.REDIS_URL, {
+      maxRetriesPerRequest: 1,
+      connectTimeout: 3000,
+      commandTimeout: 3000,
+      lazyConnect: true,
+      enableOfflineQueue: true,
+    });
+    client.on('error', (err) => {
+      console.error('[redis] ioredis error:', err.message);
+    });
+    globalThis.__ioredisClient = client;
     console.log('[redis] ioredis backend initialized (REDIS_URL detected)');
   } catch (err) {
     console.warn('[redis] Failed to init ioredis:', err.message);

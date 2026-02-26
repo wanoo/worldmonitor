@@ -40,13 +40,40 @@ export function getBaselineSeverity(zScore: number): string {
 }
 
 // ========================================================================
-// Redis MGET helper — delegates to the dual-mode adapter (supports both
-// Upstash REST and standard TCP Redis via ioredis).
+// Redis MGET helper — dual-mode: ioredis TCP or Upstash REST.
+// Uses the same globalThis.__ioredisClient pattern as redis.ts.
 // ========================================================================
 
-import { getCachedJsonBatch } from '../../_shared/redis';
-
 export async function mgetJson(keys: string[]): Promise<(unknown | null)[]> {
-  const map = await getCachedJsonBatch(keys);
-  return keys.map((k) => map.get(k) ?? null);
+  // ioredis (TCP) path — set by clever-cloud-server.mjs at startup
+  const redis = (globalThis as any).__ioredisClient;
+  if (redis) {
+    try {
+      const values = await redis.mget(...keys);
+      return (values as (string | null)[]).map((v: string | null) => v ? JSON.parse(v) : null);
+    } catch {
+      return keys.map(() => null);
+    }
+  }
+
+  // Upstash REST path (edge-compatible)
+  const url = process.env.UPSTASH_REDIS_REST_URL;
+  const token = process.env.UPSTASH_REDIS_REST_TOKEN;
+  if (!url || !token) return keys.map(() => null);
+  try {
+    const resp = await fetch(`${url}`, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(['MGET', ...keys]),
+      signal: AbortSignal.timeout(5_000),
+    });
+    if (!resp.ok) return keys.map(() => null);
+    const data = (await resp.json()) as { result?: (string | null)[] };
+    return (data.result || []).map(v => v ? JSON.parse(v) : null);
+  } catch {
+    return keys.map(() => null);
+  }
 }
