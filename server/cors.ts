@@ -10,7 +10,7 @@ declare const process: { env: Record<string, string | undefined> };
 const PRODUCTION_PATTERNS: RegExp[] = [
   /^https:\/\/(.*\.)?worldmonitor\.app$/,
   /^https:\/\/worldmonitor-[a-z0-9-]+-elie-[a-z0-9]+\.vercel\.app$/,
-  /^https:\/\/app-[a-f0-9-]+\.cleverapps\.io$/,
+  /^https:\/\/(app-[a-f0-9-]+|(?:[a-z]+-)?worldmonitor)\.cleverapps\.io$/,
   /^https?:\/\/tauri\.localhost(:\d+)?$/,
   /^https?:\/\/[a-z0-9-]+\.tauri\.localhost(:\d+)?$/i,
   /^tauri:\/\/localhost$/,
