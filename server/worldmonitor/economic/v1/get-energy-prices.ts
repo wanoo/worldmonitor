@@ -110,9 +110,10 @@ export async function getEnergyPrices(
   req: GetEnergyPricesRequest,
 ): Promise<GetEnergyPricesResponse> {
   try {
-    const cacheKey = `${REDIS_CACHE_KEY}:${[...req.commodities].sort().join(',') || 'all'}`;
+    const commodities = req.commodities || [];
+    const cacheKey = `${REDIS_CACHE_KEY}:${[...commodities].sort().join(',') || 'all'}`;
     const result = await cachedFetchJson<GetEnergyPricesResponse>(cacheKey, REDIS_CACHE_TTL, async () => {
-      const prices = await fetchEnergyPrices(req.commodities);
+      const prices = await fetchEnergyPrices(commodities);
       return prices.length > 0 ? { prices } : null;
     });
     return result || { prices: [] };
