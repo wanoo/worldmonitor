@@ -26,6 +26,11 @@
       "sourceType": "github",
       "computedHash": "b3d61eac3dcb6553c5fdb1f379c7d6864f37d4c0217f9dd4aea478eb172bf329"
     },
+    "clever-tools": {
+      "source": "CleverCloud/clever-tools",
+      "sourceType": "github",
+      "computedHash": "5baed3c35c80aa3d0886072eddf0744684852f286878c7e123735981fe28eb23"
+    },
     "cold-email": {
       "source": "coreyhaines31/marketingskills",
       "sourceType": "github",
