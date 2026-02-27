@@ -55,7 +55,7 @@ export async function listStablecoinMarkets(
     return stablecoinCache;
   }
 
-  const coins = req.coins.length > 0
+  const coins = req.coins?.length
     ? req.coins.filter(c => /^[a-z0-9-]+$/.test(c)).join(',')
     : DEFAULT_STABLECOIN_IDS;
 

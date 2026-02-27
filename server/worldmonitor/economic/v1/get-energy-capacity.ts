@@ -130,8 +130,9 @@ export async function getEnergyCapacity(
     const startYear = currentYear - years;
 
     // Determine which sources to fetch
-    const requestedSources = req.energySources.length > 0
-      ? EIA_CAPACITY_SOURCES.filter(s => req.energySources.includes(s.code))
+    const energySources = req.energySources || [];
+    const requestedSources = energySources.length > 0
+      ? EIA_CAPACITY_SOURCES.filter(s => energySources.includes(s.code))
       : EIA_CAPACITY_SOURCES;
 
     if (requestedSources.length === 0) return { series: [] };
