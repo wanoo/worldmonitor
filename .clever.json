@@ -7,6 +7,30 @@
       "git_ssh_url": "git+ssh://git@push-n3-par-clevercloud-customers.services.clever-cloud.com/app_b2d9c4ab-ef31-4e3f-8142-c0712f9f30d0.git",
       "name": "worldmonitor",
       "alias": "worldmonitor"
+    },
+    {
+      "app_id": "app_86010c66-3766-4084-933a-565197e103dd",
+      "org_id": "orga_c7767b74-60be-4716-addf-bb1da4f78b3b",
+      "deploy_url": "https://push-n3-par-clevercloud-customers.services.clever-cloud.com/app_86010c66-3766-4084-933a-565197e103dd.git",
+      "git_ssh_url": "git+ssh://git@push-n3-par-clevercloud-customers.services.clever-cloud.com/app_86010c66-3766-4084-933a-565197e103dd.git",
+      "name": "worldmonitor-tech",
+      "alias": "worldmonitor-tech"
+    },
+    {
+      "app_id": "app_b9c3a8e8-6ed7-4198-b482-e899a3a6010f",
+      "org_id": "orga_c7767b74-60be-4716-addf-bb1da4f78b3b",
+      "deploy_url": "https://push-n3-par-clevercloud-customers.services.clever-cloud.com/app_b9c3a8e8-6ed7-4198-b482-e899a3a6010f.git",
+      "git_ssh_url": "git+ssh://git@push-n3-par-clevercloud-customers.services.clever-cloud.com/app_b9c3a8e8-6ed7-4198-b482-e899a3a6010f.git",
+      "name": "worldmonitor-finance",
+      "alias": "worldmonitor-finance"
+    },
+    {
+      "app_id": "app_da196475-4157-4179-8b37-ea985c638a90",
+      "org_id": "orga_c7767b74-60be-4716-addf-bb1da4f78b3b",
+      "deploy_url": "https://push-n3-par-clevercloud-customers.services.clever-cloud.com/app_da196475-4157-4179-8b37-ea985c638a90.git",
+      "git_ssh_url": "git+ssh://git@push-n3-par-clevercloud-customers.services.clever-cloud.com/app_da196475-4157-4179-8b37-ea985c638a90.git",
+      "name": "worldmonitor-happy",
+      "alias": "worldmonitor-happy"
     }
   ]
 }
