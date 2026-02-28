@@ -10,8 +10,13 @@ const ALLOWED_ORIGIN_PATTERNS = [
   /^asset:\/\/localhost$/,
 ];
 
+// CORS_EXTRA_ORIGINS: comma-separated list of extra allowed origins (exact match)
+const EXTRA_ORIGINS = new Set(
+  (typeof process !== 'undefined' && process.env.CORS_EXTRA_ORIGINS || '').split(',').map(s => s.trim()).filter(Boolean),
+);
+
 function isAllowedOrigin(origin) {
-  return Boolean(origin) && ALLOWED_ORIGIN_PATTERNS.some((pattern) => pattern.test(origin));
+  return Boolean(origin) && (EXTRA_ORIGINS.has(origin) || ALLOWED_ORIGIN_PATTERNS.some((pattern) => pattern.test(origin)));
 }
 
 export function getCorsHeaders(req, methods = 'GET, OPTIONS') {

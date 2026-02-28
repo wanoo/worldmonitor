@@ -27,8 +27,13 @@ const ALLOWED_ORIGIN_PATTERNS: RegExp[] =
     ? PRODUCTION_PATTERNS
     : [...PRODUCTION_PATTERNS, ...DEV_PATTERNS];
 
+// CORS_EXTRA_ORIGINS: comma-separated list of extra allowed origins (exact match)
+const EXTRA_ORIGINS: Set<string> = new Set(
+  (process.env.CORS_EXTRA_ORIGINS || '').split(',').map(s => s.trim()).filter(Boolean),
+);
+
 function isAllowedOrigin(origin: string): boolean {
-  return Boolean(origin) && ALLOWED_ORIGIN_PATTERNS.some((pattern) => pattern.test(origin));
+  return Boolean(origin) && (EXTRA_ORIGINS.has(origin) || ALLOWED_ORIGIN_PATTERNS.some((pattern) => pattern.test(origin)));
 }
 
 export function getCorsHeaders(req: Request): Record<string, string> {
